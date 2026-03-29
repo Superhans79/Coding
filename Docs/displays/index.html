@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    svg {
+      margin-top: 30px;
+      border: 1px solid #ddd;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <button onclick="drawLine(1)">Draw Line 1</button>
+  <button onclick="drawLine(2)">Draw Line 2</button>
+  <button onclick="drawLine(3)">Draw Line 3</button>
+
+  <br>
+
+  <svg width="500" height="200">
+    <path id="line" stroke="black" stroke-width="3" fill="none"/>
+  </svg>
+
+  <div id="message"></div>
+
+  <script>
+    const line = document.getElementById("line");
+    const message = document.getElementById("message");
+
+    function drawLine(type) {
+      let pathData = "";
+      let text = "";
+
+      // Choose different paths + messages
+      if (type === 1) {
+        pathData = "M50 150 L450 50";
+        text = "Line 1 is drawing...";
+      } else if (type === 2) {
+        pathData = "M50 50 L450 150";
+        text = "Line 2 in progress!";
+      } else if (type === 3) {
+        pathData = "M50 100 Q250 0 450 100";
+        text = "Curved line drawing!";
+      }
+
+      // Reset
+      line.setAttribute("d", pathData);
+      const length = line.getTotalLength();
+
+      line.style.strokeDasharray = length;
+      line.style.strokeDashoffset = length;
+
+      message.innerText = text;
+
+      // Animate
+      let progress = 0;
+      const duration = 1000;
+
+      const animate = () => {
+        progress += 16;
+        const draw = length * (1 - progress / duration);
+        line.style.strokeDashoffset = draw;
+
+        if (progress < duration) {
+          requestAnimationFrame(animate);
+        } else {
+          message.innerText = "Done!";
+        }
+      };
+
+      animate();
+    }
+  </script>
+
+</body>
+</html>
